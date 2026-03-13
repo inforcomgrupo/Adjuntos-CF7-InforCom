@@ -1,0 +1,99 @@
+/* ============================================================
+   Adjuntos CF7 - InforCom | Frontend CSS v1.2
+   El widget se renderiza con estilos inline desde JS,
+   pero este CSS provee base, normalización y animaciones.
+============================================================ */
+
+/* Input file: completamente oculto, accesible solo por JS */
+.acf7ic-uploader .acf7ic-file-input {
+  position: absolute !important;
+  left: -9999px !important;
+  top:  -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Área de drop: toda es clicable */
+.acf7ic-uploader .acf7ic-drop-area {
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+  /* El resto de estilos viene inline desde JS */
+}
+
+/* El contenido interno NO intercepta clicks del área */
+.acf7ic-uploader .acf7ic-inner-content {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* EXCEPCIÓN IMPORTANTE: el botón SÍ intercepta sus propios clicks */
+.acf7ic-uploader .acf7ic-btn-select {
+  pointer-events: all !important;
+  cursor: pointer !important;
+  position: relative;
+  z-index: 2;
+  /* El margin-top viene desde el inline style en JS (margin-top:12px) */
+  /* No se añade padding extra aquí para no diferir del editor */
+}
+
+/* Focus accesible */
+.acf7ic-uploader .acf7ic-drop-area:focus-visible {
+  outline: 2px solid #00BCFF;
+  outline-offset: 2px;
+}
+
+/* Texto drag */
+.acf7ic-uploader .acf7ic-drag-text {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Lista de archivos */
+.acf7ic-uploader .acf7ic-file-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.acf7ic-uploader .file-remove {
+  line-height: 1;
+  transition: color .2s !important;
+}
+
+.acf7ic-uploader .file-remove:hover { color: #FF3600 !important; }
+
+/* Errores */
+.acf7ic-uploader .acf7ic-errors-wrap { margin-top: 6px; }
+.acf7ic-errors-above { margin-top: 0; margin-bottom: 8px; }
+.acf7ic-errors-float {
+  position: fixed; bottom: 20px; right: 20px;
+  z-index: 9999; max-width: 350px;
+}
+
+/* Animación de entrada de errores */
+@keyframes acf7ic-errin {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Tip de error de CF7 en nuestros campos ──
+   Lo ocultamos visualmente pero lo dejamos en el DOM para accesibilidad.
+   El JS copia el mensaje al .acf7ic-errors-wrap con nuestros estilos. */
+.acf7ic-wrap .wpcf7-not-valid-tip {
+  display: none !important;
+  visibility: hidden;
+}
